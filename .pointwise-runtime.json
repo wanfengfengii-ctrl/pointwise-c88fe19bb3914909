@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "api",
+  "setup": [],
+  "start": ["python3", "-B", "-m", "classroom_fixture", "serve", "--host", "${POINTWISE_HOST}", "--port", "${POINTWISE_PORT}"],
+  "readiness_path": "/scenes/evening/curtains",
+  "verify": ["python3", "-B", "check_project.py"],
+  "demo": ["python3", "-B", "-m", "rehearsal_demo"]
+}

@@ -1,0 +1,9 @@
+{
+  "scene": "evening",
+  "curtain": "kite",
+  "page_size": 2,
+  "drafts": {
+    "left": {"wrist": "左腕慢转半圈", "z-lift": "轻提前横线", "a-lift": "稍候再提尾线", "wind": "分两拍合收", "rack": "先齐架脚再放"},
+    "right": {"wrist": "等纸鸢完整转身", "z-lift": "观察左翼起势", "a-lift": "等尾羽松开", "wind": "把视线收回中央", "rack": "待纸鸢落架"}
+  }
+}

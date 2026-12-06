@@ -1,0 +1,22 @@
+{
+  "scene": "evening",
+  "title": "青石社区偶戏馆晚场",
+  "curtains": [
+    {
+      "curtain": "kite",
+      "title": "纸鸢起势",
+      "position": 1,
+      "actions": [
+        {"occurrence_id": "wrist", "name": "转腕", "beat": 9},
+        {"occurrence_id": "z-lift", "name": "提线", "beat": 8},
+        {"occurrence_id": "a-lift", "name": "提线", "beat": 8},
+        {"occurrence_id": "wind", "name": "收线", "beat": 10},
+        {"occurrence_id": "rack", "name": "归架", "beat": 11}
+      ],
+      "drafts": {
+        "left": {"wrist": "左腕转半圈", "z-lift": "先提横线", "a-lift": "再提尾线", "wind": "合收双线", "rack": "轻放木架"},
+        "right": {"wrist": "看纸鸢转身", "z-lift": "留意左翼先起", "a-lift": "留意尾羽随后升起", "wind": "向中心看", "rack": "等纸鸢停稳"}
+      }
+    }
+  ]
+}
