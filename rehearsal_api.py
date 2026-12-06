@@ -17,6 +17,15 @@ class BusinessError(Exception):
         self.status = status
 
 
+class StatusResponse(Exception):
+    """A successful business result delivered with a non-200 HTTP status."""
+
+    def __init__(self, status, payload):
+        super().__init__('status response')
+        self.status = status
+        self.payload = payload
+
+
 def fields(value, required=(), optional=()):
     if not isinstance(value, dict):
         raise BusinessError('invalid_input', 'Expected a JSON object.')
@@ -119,6 +128,9 @@ def make_json_handler(connect, dispatch):
             except BusinessError as exc:
                 status = exc.status
                 result = {'error': exc.code, 'message': str(exc)}
+            except StatusResponse as exc:
+                status = exc.status
+                result = exc.payload
             except DatabaseError:
                 status = 500
                 result = {'error': 'storage_error', 'message': 'The local database operation failed.'}

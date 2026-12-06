@@ -40,7 +40,26 @@ def ensure_follow_schema(db):
             result TEXT NOT NULL,
             PRIMARY KEY (session_id, page)
         );
+        CREATE TABLE IF NOT EXISTS class_passes (
+            class_pass_id INTEGER PRIMARY KEY,
+            desk_id TEXT NOT NULL,
+            payload TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS admissions (
+            class_pass_id INTEGER NOT NULL,
+            desk_id TEXT NOT NULL,
+            learner_id TEXT NOT NULL,
+            category TEXT NOT NULL CHECK (category IN ('cross_desk', 'local')),
+            session_id TEXT NOT NULL UNIQUE REFERENCES sessions(session_id),
+            receipt TEXT NOT NULL,
+            PRIMARY KEY (class_pass_id, desk_id, learner_id)
+        );
     ''')
+    existing = {row['name'] for row in db.execute('PRAGMA table_info(sessions)')}
+    if 'class_pass_id' not in existing:
+        db.execute('ALTER TABLE sessions ADD COLUMN class_pass_id INTEGER')
+    if 'learner_id' not in existing:
+        db.execute('ALTER TABLE sessions ADD COLUMN learner_id TEXT')
 
 
 @contextmanager

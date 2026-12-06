@@ -4,6 +4,7 @@ from functools import partial
 
 from proof.approval import approve_proof, ensure_approval_schema
 from proof.preview import ensure_preview_schema, preview, read_preview
+from publish.class_passes import create_class_pass, ensure_class_pass_schema, read_class_pass
 from publish.delivery import deliver_issue
 from publish.history import ensure_issue_schema, read_issue_record
 from publish.issues import issue
@@ -19,6 +20,10 @@ def _dispatch(db, method, parts, body):
     match method, parts:
         case 'POST', ('revise',):
             return revise(db, body)
+        case 'POST', ('class-passes',):
+            return create_class_pass(db, body)
+        case 'GET', ('class-passes', number):
+            return read_class_pass(db, path_id(number, 'class_pass_id'))
         case 'POST', ('preview',):
             fields(body, ('scene', 'curtain', 'left_draft', 'right_draft', 'page_size'))
             return asdict(preview(db, **body))
@@ -51,6 +56,7 @@ def make_hall_handler(database):
         ensure_preview_schema(db)
         ensure_approval_schema(db)
         ensure_issue_schema(db)
+        ensure_class_pass_schema(db)
     return make_json_handler(connect, _dispatch)
 
 
